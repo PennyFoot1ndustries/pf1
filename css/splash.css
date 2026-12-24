@@ -30,3 +30,6 @@ a {
 a:hover, a:focus-visible, a[aria-current] { color: lightpink; }
 main { display: grid; place-items: center; }
 h1 { margin: 0; font-size: min(7vw, 3.9rem); font-weight: normal; }
+
+footer { flex-direction: column; align-items: center; }
+footer small { color: #aaa; font-size: 13px; }
