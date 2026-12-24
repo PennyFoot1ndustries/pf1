@@ -7,7 +7,7 @@
       actions: ['Телефон', 'Электрондық пошта', 'Қоңырау шалу', 'Хабарлама жазу'],
       notices: ['Жақында телефон және электрондық пошта арқылы хабарласа аласыз.', 'Электрондық пошта жақында қолжетімді болады.', 'Телефон жақында қолжетімді болады.'],
       skip: 'Мазмұнға өту', menu: 'Басты мәзір',
-      links: ['Басты бет', 'Студия', 'Музыка', 'Құпиялық', 'Шарттар'],
+      links: ['Басты бет', 'Студия', 'Музыка', 'Өнер', 'Құпиялық', 'Шарттар'],
       contact: 'Байланыс', publications: 'Жарияланымдар',
       help: 'GitHub көмегі', github: 'GitHub-тағы PennyFoot', plain: 'Қарапайым мәтін'
     },
@@ -17,7 +17,7 @@
       actions: ['الهاتف', 'البريد الإلكتروني', 'اتصال', 'رسالة نصية'],
       notices: ['سيتاح التواصل عبر الهاتف والبريد الإلكتروني قريبًا.', 'سيتاح البريد الإلكتروني قريبًا.', 'سيتاح الهاتف قريبًا.'],
       skip: 'تخطّ إلى المحتوى', menu: 'القائمة الرئيسية',
-      links: ['الرئيسية', 'الاستوديو', 'الموسيقى', 'الخصوصية', 'الشروط'],
+      links: ['الرئيسية', 'الاستوديو', 'الموسيقى', 'الفن', 'الخصوصية', 'الشروط'],
       contact: 'تواصل', publications: 'المنشورات',
       help: 'مساعدة GitHub', github: 'PennyFoot على GitHub', plain: 'نص عادي'
     },
@@ -27,7 +27,7 @@
       actions: ['Waea', 'Īmēra', 'Waea mai', 'Tuku karere'],
       notices: ['Ā kō ake nei ka taea te whakapā mai mā te waea me te īmēra.', 'Ā kō ake nei ka wātea te īmēra.', 'Ā kō ake nei ka wātea te waea.'],
       skip: 'Haere ki ngā kōrero', menu: 'Tahua matua',
-      links: ['Kāinga', 'Taiwhanga', 'Puoro', 'Tūmataitinga', 'Ngā tikanga'],
+      links: ['Kāinga', 'Taiwhanga', 'Puoro', 'Toi', 'Tūmataitinga', 'Ngā tikanga'],
       contact: 'Whakapā', publications: 'Ngā tānga',
       help: 'Āwhina GitHub', github: 'PennyFoot i GitHub', plain: 'Kuputuhi māmā'
     }
@@ -56,7 +56,7 @@
   find('nav').setAttribute('aria-label', t.menu);
   document.querySelectorAll('nav a').forEach((a,i) => {
     label(a, t.links[i]);
-    if (i >= 2) a.title = t.links[i] + ' — ' + (i === 2 ? 'SoundCloud' : 'GitHub');
+    if (i === 2 || i >= 4) a.title = t.links[i] + ' — ' + (i === 2 ? 'SoundCloud' : 'GitHub');
   });
   const [left, middle, right] = document.querySelectorAll('.infinity a');
   label(middle, t.publications);
