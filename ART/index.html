@@ -20,12 +20,13 @@
       .board h1 { color:#ffe04d; transform:skewX(-10deg); filter:drop-shadow(0 4px #ee3445); margin:0 3% 24px; }
       .board svg { display:block; width:100%; }
       table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
-      tr > * { width:33%; padding:1px 4%; }
+      tr > * { width:22%; padding:2px 2%; }
       tr > :first-child { text-align:left; }
-      tr > :last-child { text-align:right; }
+      tr > :last-child { text-align:right; width:56%; }
       thead { color:#65edff; text-transform:uppercase; letter-spacing:.1em; font-size:.8em; border-block:3px double; }
       thead th { padding-block:6px; }
-      tbody th { letter-spacing:.2em; padding-left:calc(4% + .2em); }
+      tbody td:last-child { font: bold clamp(15px,4.5vw,22px)/1.35 system-ui,sans-serif; }
+      tbody th { letter-spacing:.2em;  }
       tbody { color:#93dfff; text-shadow:2px 2px #3529b5; }
       tbody tr:nth-child(odd) { background:#100e29; }
       tbody tr:nth-child(-n+3) { color:#ff909d; }
@@ -51,23 +52,32 @@
     <main id="content" tabindex="-1">
       <section class="board">
         <h1 aria-label="Match tally"><svg aria-hidden="true" viewBox="0 0 65 5" fill="currentColor"><path d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM14 1h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM39 0h1v1h-1zM40 0h1v1h-1zM38 1h1v1h-1zM38 2h1v1h-1zM38 3h1v1h-1zM38 4h1v1h-1zM43 0h1v1h-1zM44 0h1v1h-1zM45 0h1v1h-1zM42 1h1v1h-1zM46 1h1v1h-1zM42 2h1v1h-1zM43 2h1v1h-1zM44 2h1v1h-1zM45 2h1v1h-1zM46 2h1v1h-1zM42 3h1v1h-1zM46 3h1v1h-1zM42 4h1v1h-1zM46 4h1v1h-1zM48 0h1v1h-1zM48 1h1v1h-1zM48 2h1v1h-1zM48 3h1v1h-1zM48 4h1v1h-1zM49 4h1v1h-1zM50 4h1v1h-1zM51 4h1v1h-1zM52 4h1v1h-1zM54 0h1v1h-1zM54 1h1v1h-1zM54 2h1v1h-1zM54 3h1v1h-1zM54 4h1v1h-1zM55 4h1v1h-1zM56 4h1v1h-1zM57 4h1v1h-1zM58 4h1v1h-1zM60 0h1v1h-1zM64 0h1v1h-1zM60 1h1v1h-1zM64 1h1v1h-1zM61 2h1v1h-1zM63 2h1v1h-1zM62 3h1v1h-1zM62 4h1v1h-1z"/></svg><span class="readable">Match tally</span></h1>
-        <table aria-label="Final scores">
-          <thead><tr><th>Rank</th><th>Tag</th><th>Score</th></tr></thead>
+        <table aria-label="Data points">
+          <thead><tr><th>Tag</th><th>Rank</th><th>Data Points</th></tr></thead>
           <tbody>
-          <tr><td>01</td><th scope="row">BBB</th><td>98,500</td></tr>
-          <tr><td>02</td><th scope="row">BVP</th><td>93,800</td></tr>
-          <tr><td>03</td><th scope="row">PPP</th><td>89,100</td></tr>
-          <tr><td>04</td><th scope="row">Q0P</th><td>84,400</td></tr>
-          <tr><td>05</td><th scope="row">P0Q</th><td>79,700</td></tr>
-          <tr><td>06</td><th scope="row">P0P</th><td>75,000</td></tr>
-          <tr><td>07</td><th scope="row">Q0Q</th><td>70,300</td></tr>
-          <tr><td>08</td><th scope="row">PPQ</th><td>65,600</td></tr>
-          <tr><td>09</td><th scope="row">QQP</th><td>60,900</td></tr>
-          <tr><td>10</td><th scope="row">PQP</th><td>56,200</td></tr>
-          <tr><td>11</td><th scope="row">QPQ</th><td>51,500</td></tr>
-          <tr><td>12</td><th scope="row">PQQ</th><td>46,800</td></tr>
-          <tr><td>13</td><th scope="row">QPP</th><td>42,100</td></tr>
-          <tr><td>14</td><th scope="row">QQQ</th><td>37,400</td></tr>
+            <tr><th scope="row">BBB</th><td>01</td><td lang="zh-Hans" data-total="98500">九万八千五百</td></tr>
+            <tr><th scope="row">BPB</th><td>02</td><td lang="zh-Hans" data-total="94500">九万四千五百</td></tr>
+            <tr><th scope="row">CNY</th><td>03</td><td lang="zh-Hans" data-total="90500">九万五百</td></tr>
+            <tr><th scope="row">JPY</th><td>04</td><td lang="zh-Hans" data-total="86500">八万六千五百</td></tr>
+            <tr><th scope="row">KGB</th><td>05</td><td lang="zh-Hans" data-total="82500">八万二千五百</td></tr>
+            <tr><th scope="row">YKN</th><td>06</td><td lang="zh-Hans" data-total="78500">七万八千五百</td></tr>
+            <tr><th scope="row">YKZ</th><td>07</td><td lang="zh-Hans" data-total="74500">七万四千五百</td></tr>
+            <tr><th scope="row">YUK</th><td>08</td><td lang="zh-Hans" data-total="70500">七万五百</td></tr>
+            <tr><th scope="row">YUE</th><td>09</td><td lang="zh-Hans" data-total="66500">六万六千五百</td></tr>
+            <tr><th scope="row">YU3</th><td>10</td><td lang="zh-Hans" data-total="62500">六万二千五百</td></tr>
+            <tr><th scope="row">BVP</th><td>11</td><td lang="zh-Hans" data-total="58500">五万八千五百</td></tr>
+            <tr><th scope="row">PPP</th><td>12</td><td lang="zh-Hans" data-total="54500">五万四千五百</td></tr>
+            <tr><th scope="row">Q0P</th><td>13</td><td lang="zh-Hans" data-total="50500">五万五百</td></tr>
+            <tr><th scope="row">P0Q</th><td>14</td><td lang="zh-Hans" data-total="46500">四万六千五百</td></tr>
+            <tr><th scope="row">P0P</th><td>15</td><td lang="zh-Hans" data-total="42500">四万二千五百</td></tr>
+            <tr><th scope="row">Q0Q</th><td>16</td><td lang="zh-Hans" data-total="38500">三万八千五百</td></tr>
+            <tr><th scope="row">PPQ</th><td>17</td><td lang="zh-Hans" data-total="34500">三万四千五百</td></tr>
+            <tr><th scope="row">QQP</th><td>18</td><td lang="zh-Hans" data-total="30500">三万五百</td></tr>
+            <tr><th scope="row">PQP</th><td>19</td><td lang="zh-Hans" data-total="26500">二万六千五百</td></tr>
+            <tr><th scope="row">QPQ</th><td>20</td><td lang="zh-Hans" data-total="22500">二万二千五百</td></tr>
+            <tr><th scope="row">PQQ</th><td>21</td><td lang="zh-Hans" data-total="18500">一万八千五百</td></tr>
+            <tr><th scope="row">QPP</th><td>22</td><td lang="zh-Hans" data-total="14500">一万四千五百</td></tr>
+            <tr><th scope="row">QQQ</th><td>23</td><td lang="zh-Hans" data-total="10500">一万零五百</td></tr>
           </tbody>
         </table>
         <button id="replay" hidden>▶ Replay tally</button>
@@ -76,7 +86,25 @@
     <script>
       const replay = document.querySelector('#replay');
       const scores = [...document.querySelectorAll('.board tbody td:last-child')];
-      const totals = scores.map(cell => Number(cell.textContent.replace(',', '')));
+      const totals = scores.map(cell => Number(cell.dataset.total));
+      // Tally range 0–99,999
+      function chinese(value) {
+        if (!value) return '零';
+        let result = '';
+        let gap = false;
+        for (let place = 4; place >= 0; place--) {
+          const digit = Math.floor(value / 10 ** place) % 10;
+          if (!digit) {
+            gap = !!result;
+            continue;
+          }
+          if (gap) result += '零';
+          if (!(place === 1 && digit === 1 && !result)) result += '零一二三四五六七八九'[digit];
+          result += ['', '十', '百', '千', '万'][place];
+          gap = false;
+        }
+        return result;
+      }
       let frame;
       function tally() {
         cancelAnimationFrame(frame);
@@ -86,9 +114,9 @@
           const elapsed = now - start;
           scores.forEach((cell, i) => {
             const progress = reduced ? 1 : Math.max(0, Math.min(1, (elapsed - (scores.length-1-i)*55)/650));
-            cell.textContent = Math.round(totals[i]*progress).toLocaleString('en-US');
+            cell.textContent = chinese(Math.round(totals[i]*progress));
           });
-          if (!reduced && elapsed < 1500) frame = requestAnimationFrame(draw);
+          if (!reduced && elapsed < (scores.length - 1)*55 + 650) frame = requestAnimationFrame(draw);
         }
         draw(start);
       }
