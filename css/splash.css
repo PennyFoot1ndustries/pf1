@@ -34,35 +34,43 @@ h1 { margin: 0; font-size: min(7vw, 3.9rem); font-weight: normal; }
 footer { flex-direction: column; align-items: center; }
 footer small { color: #aaa; font-size: 13px; }
 
-.home { display: block; }
-.home main { display: block; }
-.intro {
-  min-height: calc(100vh - 88px);
-  min-height: calc(100svh - 88px);
-  display: grid;
-  grid-template-rows: 1fr 88px;
-  place-items: center;
+.home { display: flex; flex-direction: column; }
+.home nav { padding-block: 8px; }
+.home h1 {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: black;
+  padding: 12px 0;
+  font-size: min(7vw, 54px);
 }
-#work { width: min(88%, 1060px); margin: auto; }
-#work article {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7%;
-  align-items: center;
-  padding: clamp(40px, 7vw, 90px) 0;
-  border-top: 1px solid #493528;
-  text-align: left;
+.home main { flex: 1; }
+#work { width: min(100vw, 1080px); scroll-margin-top: 105px; }
+.art { display: block; padding: 0; }
+.art img { width: 100%; height: 100%; object-fit: contain; }
+#work article { max-width: 560px; margin: 2em auto; }
+#work article .art { width: 60%; margin: auto; }
+#work h2 { margin: 0; font-size: clamp(21px, 5vw, 36px); font-weight: normal; }
+#work h2 a { padding: 0; color: white; text-decoration: none; }
+#work h2 a:hover { color: lightpink; }
+#work p { margin: 10px auto; width: 86%; color: #ccc; font: clamp(16px, 2vw, 19px)/1.45 Georgia, serif; }
+.stage {
+  position: relative;
+  overflow: hidden;
+  height: min(58vw, 36svh, 410px);
+  margin-top: 12px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.art { padding: 0; }
-.art img { display: block; width: 100%; max-height: 380px; object-fit: contain; }
-#work span { font: 13px monospace; letter-spacing: .12em; color: #dfa26b; }
-#work h2 { margin: .45em 0; font: inherit; font-size: clamp(26px, 3.3vw, 44px); line-height: 1.15; }
-#work h2 a { color: inherit; text-decoration: none; padding: 0; }
-#work h2 a:hover, #work h2 a:focus-visible { color: lightpink; }
-#work p { margin: 0; font: 18px/1.55 Georgia, serif; color: #ccc; }
-@media (min-width: 701px) {
-  #work article:nth-child(even) .art { order: 1; }
+.stage .art { position: absolute; inset: 0 21%; }
+.stage img { pointer-events: none; }
+.controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 8px auto; }
+.controls button {
+  border: 0; background: transparent; color: #dfa26b; font-size: 26px;
+  cursor: pointer; width: 52px; height: 46px;
 }
-@media (max-width: 700px) {
-  #work article { grid-template-columns: 1fr; gap: 24px; }
-}
+.controls button:hover { color: lightpink; }
+.controls output { color: #dfa26b; font: 13px monospace; letter-spacing: .1em; }
+#work .caption { margin: auto; min-height: 9rem; }
+.home footer { padding-top: 0; }
