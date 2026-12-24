@@ -1,0 +1,32 @@
+@font-face {
+  font-family: "Glance Slab Test";
+  src: url("../FONTS/GlanceSlabTest-Regular.otf") format("opentype");
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: black;
+  color: white;
+  text-align: center;
+  font: clamp(14px, 4vw, 22px)/1.4 "Glance Slab Test", sans-serif;
+}
+nav, footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(8px, 3vw, 36px);
+  padding: 18px 6px;
+}
+a {
+  color: #dfa26b;
+  padding: 10px 0;
+  text-underline-offset: .2em;
+}
+a:hover, a:focus-visible, a[aria-current] { color: lightpink; }
+main { display: grid; place-items: center; }
+h1 { margin: 0; font-size: min(7vw, 3.9rem); font-weight: normal; }
