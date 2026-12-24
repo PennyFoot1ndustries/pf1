@@ -53,7 +53,7 @@ footer small { color: #aaa; font-size: 13px; }
 #work h2 { margin: 0; font-size: clamp(21px, 5vw, 36px); font-weight: normal; }
 #work h2 a { padding: 0; color: white; text-decoration: none; }
 #work h2 a:hover { color: lightpink; }
-#work p { margin: 10px auto; width: 86%; color: #ccc; font: clamp(16px, 2vw, 19px)/1.45 Georgia, serif; }
+#work p { margin: 10px auto; width: 86%; color: #ccc; font: clamp(16px, 2vw, 19px)/1.45 system-ui, sans-serif; }
 .stage {
   position: relative;
   overflow: hidden;
@@ -83,34 +83,34 @@ footer small { color: #aaa; font-size: 13px; }
 .library h3 {
   margin: 2rem 0 .4rem;
   color: #ccc;
-  font: 13px/1.5 sans-serif;
-  text-transform: uppercase;
+  font-size: 15px;
+
   letter-spacing: .15em;
 }
 .library section > a, .library details { border-top: 1px solid #493528; }
 .library summary { padding: 14px 0; color: #dfa26b; cursor: pointer; font-size: clamp(17px,4.6vw,21px); }
 .library summary:hover { color: lightpink; }
 .library summary small { display: block; margin-left: 1.25rem; font: 13px/1.7 sans-serif; color: #bbb; }
-.library details p { font: 18px/1.55 Georgia, serif; margin: 0 0 1em; }
+.library details p { font: 18px/1.55 system-ui, sans-serif; margin: 0 0 1em; }
 .library details a { margin-bottom: 12px; }
 
-.github-links { display: flex; align-items: center; gap: 4px; font: 14px/1.4 sans-serif; }
+.github-links { display: flex; align-items: center; gap: 4px; font-size: 14px; }
 .github-links a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; }
 .github-links img { filter: invert(1); }
 
 .studio main {
   width: min(96%, 880px);
   margin: 26px auto;
-  font: clamp(11px, 1.2vw, 13px)/1.4 Arial, sans-serif;
+  font: clamp(11px, 1.2vw, 13px)/1.4 "Glance Slab Test", sans-serif;
 }
 .branches {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   border-top: 1px solid #493528;
 }
-.branches section { padding: 0 4px; }
+.branches section { padding: 0 2px; }
 .branches section + section { border-left: 1px solid #34271f; }
-.branches h2 { font: normal 1.12em 'Glance Slab Test', serif; margin: 16px 0 8px; }
+.branches h2 { font: normal 1.12em 'Glance Slab Test', sans-serif; margin: 16px 0 8px; }
 .branches a {
   display: grid;
   place-items: center;
@@ -126,3 +126,7 @@ footer small { color: #aaa; font-size: 13px; }
 .studio ol { text-align: left; line-height: 1.7; }
 .studio li::marker { color: #dfa26b; }
 .studio .water #water-use { background: #38271e; }
+
+.plain { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.studio summary { font-size: clamp(14px, 3.6vw, 18px); }
+.studio ol { font-size: clamp(12px, 3vw, 14px); }
