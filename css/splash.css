@@ -30,3 +30,128 @@ a {
 a:hover, a:focus-visible, a[aria-current] { color: lightpink; }
 main { display: grid; place-items: center; }
 h1 { margin: 0; font-size: min(7vw, 3.9rem); font-weight: normal; }
+
+footer { flex-direction: column; align-items: center; }
+footer small { color: #aaa; font-size: 13px; }
+
+.home { display: flex; flex-direction: column; }
+.home nav { padding-block: 8px; }
+.home h1 {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: black;
+  padding: 12px 0;
+  font-size: min(7vw, 54px);
+}
+.home main { flex: 1; }
+#work { width: min(100vw, 1080px); scroll-margin-top: 105px; }
+.art { display: block; padding: 0; }
+.art img { width: 100%; height: 100%; object-fit: contain; }
+#work article { max-width: 560px; margin: 2em auto; }
+#work article .art { width: 60%; margin: auto; }
+#work h2 { margin: 0; font-size: clamp(21px, 5vw, 36px); font-weight: normal; }
+#work h2 a { padding: 0; color: white; text-decoration: none; }
+#work h2 a:hover { color: lightpink; }
+#work p { margin: 10px auto; width: 86%; color: #ccc; font: clamp(16px, 2vw, 19px)/1.45 system-ui, sans-serif; }
+.stage {
+  position: relative;
+  overflow: hidden;
+  height: min(58vw, 36svh, 410px);
+  margin-top: 12px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage .art { position: absolute; inset: 0 21%; }
+.stage img { pointer-events: none; }
+.controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 8px auto; }
+.controls button {
+  border: 0; background: transparent; color: #dfa26b; font-size: 26px;
+  cursor: pointer; width: 52px; height: 46px;
+}
+.controls button:hover { color: lightpink; }
+.controls output { color: #dfa26b; font: 13px monospace; letter-spacing: .1em; }
+#work .caption { margin: auto; min-height: 9rem; }
+.home footer { padding-top: 0; }
+
+.library section { width: min(88vw, 500px); margin: 24px auto; }
+.library h2 { font-size: 1.6em; font-weight: normal; margin: 0 0 14px; }
+.library section a { display: block; font-size: clamp(17px, 4.6vw, 21px); }
+.library section { text-align: left; }
+.library h2 { text-align: center; }
+.library h3 {
+  margin: 2rem 0 .4rem;
+  color: #ccc;
+  font-size: 15px;
+
+  letter-spacing: .15em;
+}
+.library section > a, .library details { border-top: 1px solid #493528; }
+.library summary { padding: 14px 0; color: #dfa26b; cursor: pointer; font-size: clamp(17px,4.6vw,21px); }
+.library summary:hover { color: lightpink; }
+.library summary small { display: block; margin-left: 1.25rem; font: 13px/1.7 sans-serif; color: #bbb; }
+.library details p { font: 18px/1.55 system-ui, sans-serif; margin: 0 0 1em; }
+.library details a { margin-bottom: 12px; }
+
+.github-links { display: flex; align-items: center; gap: 4px; font-size: 14px; }
+.github-links a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; }
+.github-links img { filter: invert(1); }
+
+.studio main {
+  width: min(96%, 880px);
+  margin: 26px auto;
+  font: clamp(11px, 1.2vw, 13px)/1.4 "Glance Slab Test", sans-serif;
+}
+.branches {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid #493528;
+}
+.branches section { padding: 0 2px; }
+.branches section + section { border-left: 1px solid #34271f; }
+.branches h2 { font: normal 1.12em 'Glance Slab Test', sans-serif; margin: 16px 0 8px; }
+.branches a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.branches a:hover, .branches a:focus-visible { text-decoration: underline; }
+.studio details { margin: 30px auto; max-width: 480px; scroll-margin-top: 110px; font-size: 14px; }
+.studio summary { padding: 14px 0; cursor: pointer; color: #dfa26b; border-block: 1px solid #493528; }
+.studio ol { text-align: left; line-height: 1.7; }
+.studio li::marker { color: #dfa26b; }
+.studio .water #water-use { background: #38271e; }
+
+.plain { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.studio summary { font-size: clamp(14px, 3.6vw, 18px); }
+.studio ol { font-size: clamp(12px, 3vw, 14px); }
+
+html { scroll-padding-top: 105px; }
+.skip { position: fixed; left: 8px; top: -10rem; z-index: 10; padding: 12px; background: black; font: 1rem system-ui; }
+.skip:focus { top: 6px; }
+:focus-visible { outline: 3px solid #ffec87; outline-offset: 2px; }
+nav a { min-height: 24px; }
+#reading { background: black; color: white; border: 1px solid #aaa; padding: 8px 14px; margin: 6px auto 12px; font: .95rem system-ui; cursor: pointer; }
+#reading[aria-pressed=true] { color: black; background: white; }
+#resources p, #resources a, #content > section:not([id]) p { font: 1rem/1.55 system-ui; }
+#resources p { color: #ddd; }
+.readable, .reading .lettering, .reading .plain + [aria-hidden=true] { display: none; }
+.reading .readable { display: inline; }
+.reading .plain { position: static; width: auto; height: auto; clip-path: none; }
+.reading body, .reading .studio main, .reading .branches h2, .reading .studio ol,
+.reading .studio details, .reading .library h3, .reading .github-links {
+  font: 1rem/1.5 system-ui, sans-serif;
+  letter-spacing: normal;
+}
+.reading h1 { font-size: clamp(1.4rem, 6vw, 2.5rem); }
+.reading .branches { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
+.reading .branches h2 { font-weight: bold; }
+.reading .branches a { text-decoration: underline; }
+.reading nav a { max-width: 100%; overflow-wrap: anywhere; }
+.reading #work h2 { font-size: 1.45rem; }
+@media (max-height: 450px) { .home h1 { position: static; } }
