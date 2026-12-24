@@ -37,7 +37,12 @@
       .reading tbody { text-shadow:none; }
       .reading .board svg { display:none; }
       .reading .board h1 { transform:none; filter:none; }
-    </style>
+    #bottle{margin:0 auto 20px;padding:16px;border:1px solid #467b80;background:#0c1b22;color:#f8f3e6;font:16px/1.45 system-ui;text-align:left}
+#bottle small{color:#88ffdd;font: bold 13px monospace}
+#bottle h2{font:normal 25px Georgia;margin:8px 0}
+#bottle p{margin:10px 0}
+#bottle button{background:#88ffdd;color:#091820;font:bold 15px system-ui;padding:10px;border:0;margin:4px 6px 4px 0;cursor:pointer}
+</style>
   </head>
   <body>
     <a href="#content" class="skip">Skip to content</a>
@@ -52,6 +57,56 @@
     <main id="content" tabindex="-1">
       <section class="board">
         <h1 aria-label="Match tally"><svg aria-hidden="true" viewBox="0 0 65 5" fill="currentColor"><path d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM14 1h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM36 0h1v1h-1zM37 0h1v1h-1zM38 0h1v1h-1zM39 0h1v1h-1zM40 0h1v1h-1zM38 1h1v1h-1zM38 2h1v1h-1zM38 3h1v1h-1zM38 4h1v1h-1zM43 0h1v1h-1zM44 0h1v1h-1zM45 0h1v1h-1zM42 1h1v1h-1zM46 1h1v1h-1zM42 2h1v1h-1zM43 2h1v1h-1zM44 2h1v1h-1zM45 2h1v1h-1zM46 2h1v1h-1zM42 3h1v1h-1zM46 3h1v1h-1zM42 4h1v1h-1zM46 4h1v1h-1zM48 0h1v1h-1zM48 1h1v1h-1zM48 2h1v1h-1zM48 3h1v1h-1zM48 4h1v1h-1zM49 4h1v1h-1zM50 4h1v1h-1zM51 4h1v1h-1zM52 4h1v1h-1zM54 0h1v1h-1zM54 1h1v1h-1zM54 2h1v1h-1zM54 3h1v1h-1zM54 4h1v1h-1zM55 4h1v1h-1zM56 4h1v1h-1zM57 4h1v1h-1zM58 4h1v1h-1zM60 0h1v1h-1zM64 0h1v1h-1zM60 1h1v1h-1zM64 1h1v1h-1zM61 2h1v1h-1zM63 2h1v1h-1zM62 3h1v1h-1zM62 4h1v1h-1z"/></svg><span class="readable">Match tally</span></h1>
+        <section id="bottle" aria-label="Yuka love game" hidden>
+          <small>YUKA / AI-generated fiction</small>
+          <h2>Message in a Bottle</h2>
+          <p id="letter" role="status" tabindex="-1"></p>
+          <div id="endings">
+            <small>Vote for an ending · Saved only in this browser</small><br>
+            <button type="button" value="shore">Meet at dawn</button>
+            <button type="button" value="sea">Write back</button>
+          </div>
+          <button type="button" id="undoVote" hidden>Clear my vote</button>
+        </section>
+        <script>
+        (() => {
+          const box = document.getElementById('bottle');
+          const letter = box.querySelector('#letter');
+          const options = box.querySelector('#endings');
+          const undo = box.querySelector('#undoVote');
+          const key = 'pf1.yuka.bottle.v1';
+          const endings = {
+            shore: 'At dawn, two people reach the pier carrying identical bottles. “I thought I was the one who wrote first,” they say together.',
+            sea: 'You write, “I miss you between tides.” The bottle comes back with a little brass key and a note. “For the radio room. Come keep me company.”'
+          };
+          function show(vote) {
+            const chosen = Object.hasOwn(endings, vote);
+            options.hidden = chosen;
+            undo.hidden = !chosen;
+            letter.textContent = chosen ? endings[vote] :
+              'The Compudora has logged the same bottle every night for seven years. Tonight the loop broke. Inside, in a hand you know by heart, someone wrote, “I finally found the day we lost. Will you spend it with me?”';
+            box.hidden = false;
+          }
+          function choose(value) {
+            try {
+              if (value) localStorage.setItem(key, value);
+              else localStorage.removeItem(key);
+            } catch {}
+            show(value);
+            letter.focus();
+          }
+          for (const button of options.querySelectorAll('button')) {
+            button.onclick = () => choose(button.value);
+          }
+          undo.onclick = () => choose(null);
+          let saved;
+          try { saved = localStorage.getItem(key); } catch {}
+          show(saved);
+          window.addEventListener('storage', e => {
+            if (e.key === key || e.key === null) show(e.newValue);
+          });
+        })();
+        </script>
         <a href="7/" aria-label="Art infinity — Final Fantasy VII" style="display:inline-block;margin-bottom:12px;color:#88ffdd">αЯт<sup>∞</sup> · FF7<sup>∞</sup></a>
         <table aria-label="Data points">
           <thead><tr><th>Tag</th><th>Rank</th><th>Data Points</th></tr></thead>
