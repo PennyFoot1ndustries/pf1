@@ -78,5 +78,18 @@ footer small { color: #aaa; font-size: 13px; }
 .library section { width: min(88vw, 500px); margin: 24px auto; }
 .library h2 { font-size: 1.6em; font-weight: normal; margin: 0 0 14px; }
 .library section a { display: block; font-size: clamp(17px, 4.6vw, 21px); }
-.library aside { margin-top: 24px; padding-top: 16px; border-top: 1px solid #513b2b; }
-.library aside p { margin: 4px auto; max-width: 36ch; font: 16px/1.5 Georgia, serif; color: #ccc; }
+.library section { text-align: left; }
+.library h2 { text-align: center; }
+.library h3 {
+  margin: 2rem 0 .4rem;
+  color: #ccc;
+  font: 13px/1.5 sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+.library section > a, .library details { border-top: 1px solid #493528; }
+.library summary { padding: 14px 0; color: #dfa26b; cursor: pointer; font-size: clamp(17px,4.6vw,21px); }
+.library summary:hover { color: lightpink; }
+.library summary small { display: block; margin-left: 1.25rem; font: 13px/1.7 sans-serif; color: #bbb; }
+.library details p { font: 18px/1.55 Georgia, serif; margin: 0 0 1em; }
+.library details a { margin-bottom: 12px; }
