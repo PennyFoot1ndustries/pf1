@@ -97,3 +97,32 @@ footer small { color: #aaa; font-size: 13px; }
 .github-links { display: flex; align-items: center; gap: 4px; font: 14px/1.4 sans-serif; }
 .github-links a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; }
 .github-links img { filter: invert(1); }
+
+.studio main {
+  width: min(96%, 880px);
+  margin: 26px auto;
+  font: clamp(11px, 1.2vw, 13px)/1.4 Arial, sans-serif;
+}
+.branches {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid #493528;
+}
+.branches section { padding: 0 4px; }
+.branches section + section { border-left: 1px solid #34271f; }
+.branches h2 { font: normal 1.12em 'Glance Slab Test', serif; margin: 16px 0 8px; }
+.branches a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.branches a:hover, .branches a:focus-visible { text-decoration: underline; }
+.studio details { margin: 30px auto; max-width: 480px; scroll-margin-top: 110px; font-size: 14px; }
+.studio summary { padding: 14px 0; cursor: pointer; color: #dfa26b; border-block: 1px solid #493528; }
+.studio ol { text-align: left; line-height: 1.7; }
+.studio li::marker { color: #dfa26b; }
+.studio .water #water-use { background: #38271e; }

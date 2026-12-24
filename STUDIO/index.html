@@ -15,7 +15,7 @@
   gtag('config', 'G-69P721FCCG');
   </script>
   </head>
-  <body>
+  <body class="home studio">
     <nav aria-label="Main">
       <a href="../index.html" aria-label="HOME">нσмє</a>
       <a href="../STUDIO/index.html" aria-label="STUDIO" aria-current="page">ѕтυ∂ισ</a>
@@ -23,12 +23,74 @@
       <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" aria-label="Policy — GitHub Privacy Statement" title="Policy — GitHub Privacy Statement">ρσLι¢у</a>
       <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service" aria-label="Terms — GitHub Terms of Service" title="GitHub Terms of Service">тєямѕ</a>
     </nav>
-    <main><h1>P3nn¥:ƒøøT:1n∂üsTri3s</h1></main>
+    <h1>P3nn¥:ƒøøT:1n∂üsTri3s</h1>
+    <main aria-label="Studio directory">
+      <div class="branches">
+        <section>
+          <h2>Water</h2>
+          <a href="../papers/the-nature-of-water.html">The Nature of Water</a>
+          <a href="#ten" id="water-link">Water use &amp; availability</a>
+          <a href="../PUBLICATIONS/index.html#trees">Trees after the rain</a>
+        </section>
+        <section>
+          <h2>Metrics</h2>
+          <a href="../papers/sustainability-matrix.html" title="Sustainability Matrix">Tenfold Matrix</a>
+          <a href="#ten">Ten factors ↓</a>
+        </section>
+        <section>
+          <h2>Design</h2>
+          <a href="../papers/solution-1-design.html">Solution 1 Design</a>
+          <a href="https://github.com/PennyFoot1ndustries/kip-clip">Kip Clip</a>
+          <a href="https://github.com/PennyFoot1ndustries/navBanqSinkTaNQ">navBanq Sink<wbr>TaNQ</a>
+        </section>
+        <section>
+          <h2>Art</h2>
+          <a href="../ART/PF1.png">Penny<wbr>Foot</a>
+          <a href="../ART/DIGERT.png">Digert</a>
+          <a href="../ART/IONPENNY.png">IonPenny</a>
+        </section>
+        <section>
+          <h2>Notes</h2>
+          <a href="../notes/declaration-of-identity.html" title="Declaration of Intent">Our intent</a>
+          <a href="../PUBLICATIONS/index.html">All papers</a>
+        </section>
+      </div>
+      <details id="ten">
+        <summary>Tenfold Sustainability Matrix</summary>
+        <ol>
+          <li>Temperature</li>
+          <li>Food availability and scarcity</li>
+          <li id="water-use"><a href="../papers/the-nature-of-water.html">Water use and availability</a></li>
+          <li>Law enforcement practices</li>
+          <li>Education quality</li>
+          <li>Reproductive rights and relationships</li>
+          <li>Housing</li>
+          <li>Work and leisure balance</li>
+          <li>Medical care quality and resources</li>
+          <li>Energy use and availability</li>
+        </ol>
+        <a href="../papers/sustainability-matrix.html">Read the original paper →</a>
+      </details>
+    </main>
+    <script>
+      const matrix = document.getElementById('ten');
+      function showMatrix() {
+        if (location.hash === '#ten') matrix.open = true;
+      }
+      showMatrix();
+      document.querySelectorAll('.branches a[href="#ten"]').forEach(link => {
+        link.addEventListener('click', () => {
+          matrix.open = true;
+          matrix.classList.toggle('water', link.id === 'water-link');
+        });
+      });
+      window.addEventListener('hashchange', showMatrix);
+    </script>
     <footer>
       <a href="../PUBLICATIONS/index.html" aria-label="PUBLICATIONS">ρυвLι¢αтισηѕ</a>
       <div class="github-links">
         <a href="https://github.com/PennyFoot1ndustries/pf1" aria-label="PennyFoot on GitHub"><img src="../ART/github.svg" alt="" width="24" height="24"></a>
-        <a href="https://docs.github.com/en/support">GitHub help ↗</a>
+        <a href="https://docs.github.com/en/support">GitHub help</a>
       </div>
       <small>© 2005–2026 PennyFoot Industries</small>
     </footer>
