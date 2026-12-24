@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+     <title>Contact | PennyFoot Industries</title>
+  <link rel="icon" type="image/png" href="../ART/OPNG.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="Saison Xiang" content="navBanq">
+    <link rel="stylesheet" href="../css/splash.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-69P721FCCG"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-69P721FCCG');
+  </script>
+  <style>
+    .methods, #options { flex-wrap:wrap; }
+    .welcome { display:flex; flex-wrap:wrap; justify-content:center; gap:0 12px; direction:ltr; }
+    .welcome a { padding:11px 2px; }
+    .welcome [aria-current] { text-decoration-thickness:3px; font-weight:bold; }
+    html:not([lang=en]) :is(nav,footer,h2) { font-family:system-ui,sans-serif; }
+    html:not([lang=en]):not(.reading) :is(nav,.infinity,h2) { font-family:Georgia,serif; font-weight:bold; }
+    html:not([lang=en]) .infinity { display:flex; flex-wrap:wrap; justify-content:center; }
+    html:not([lang=en]) .infinity a { font-size:clamp(14px,3.6vw,20px); }
+    html:not([lang=en]) .infinity sup:not(.symbol) { font-size:1em; }
+  </style>
+  <script defer src="languages.js"></script>
+  <script defer src="../js/reading.js"></script>
+  </head>
+  <body class="home contact">
+    <a href="#content" class="skip">Skip to content</a>
+    <nav aria-label="Main">
+      <a href="../index.html" aria-label="HOME">нσмє</a>
+      <a href="../STUDIO/index.html" aria-label="STUDIO">ѕтυ∂ισ</a>
+      <a href="https://soundcloud.com/user-388300348" aria-label="Music on SoundCloud" title="Music on SoundCloud">мυѕι¢</a>
+      <a href="../ART/index.html" aria-label="ART">αЯт</a>
+      <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" aria-label="Policy — GitHub Privacy Statement" title="Policy — GitHub Privacy Statement">ρσLι¢у</a>
+      <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service" aria-label="Terms — GitHub Terms of Service" title="GitHub Terms of Service">тєЯмѕ</a>
+    </nav>
+    <h1 lang="en" dir="ltr" aria-label="PennyFoot Industries">P3nn¥:ƒøøT:1n∂üsTri3s</h1>
+    <main id="content" tabindex="-1">
+      <section>
+        <h2 aria-label="International contact">ιηтєЯηαтισηαL ¢σηтα¢т</h2>
+        <div class="welcome" role="group" aria-label="Language">
+          <a lang="en" hreflang="en" href="?lang=en" aria-current="page">Hello</a>
+          <a lang="kk" hreflang="kk" href="?lang=kk">Сәлем</a>
+          <a lang="ar" hreflang="ar" dir="rtl" href="?lang=ar">مرحبًا</a>
+          <a lang="mi" hreflang="mi" href="?lang=mi">Kia ora</a>
+        </div>
+        <p>Say hello from anywhere, in any language.</p>
+        <div class="methods">
+          <button id="phone" aria-expanded="false" aria-controls="options" disabled>Phone</button>
+          <a id="email" role="link" aria-disabled="true">Email</a>
+        </div>
+        <div id="options" hidden>
+          <a id="call">Call</a>
+          <a id="sms">Text</a>
+        </div>
+        <p id="notice">Phone and email coming soon.</p>
+      </section>
+    </main>
+    <script>
+      const number = '+19805358047';
+      const address = 'booxekeek@pm.me';
+      const phone = document.getElementById('phone');
+      const email = document.getElementById('email');
+      const options = document.getElementById('options');
+      if (number) {
+        document.getElementById('call').href = 'tel:' + number;
+        document.getElementById('sms').href = 'sms:' + number;
+        phone.disabled = false;
+        phone.onclick = () => {
+          options.hidden = !options.hidden;
+          phone.setAttribute('aria-expanded', String(!options.hidden));
+        };
+      }
+      if (address) {
+        email.href = 'mailto:' + address;
+        email.removeAttribute('aria-disabled');
+      }
+      if (number || address) {
+        document.getElementById('notice').textContent = number && address ? '' :
+          (number ? 'Email coming soon.' : 'Phone coming soon.');
+      }
+    </script>
+    <footer>
+      <div class="infinity">
+        <a href="../CONTACT/index.html" aria-label="Contacts" title="International contact"><span class="symbol">∞</span><sup>¢σηтα¢тѕ</sup></a>
+        <a href="../PUBLICATIONS/index.html" aria-label="PUBLICATIONS">ρυвLι¢αтισηѕ</a>
+        <a href="../CONTACT/index.html" aria-label="Contacts" title="International contact">¢σηтα¢тѕ<sup class="symbol">∞</sup></a>
+      </div>
+      <div class="github-links">
+        <a href="https://github.com/PennyFoot1ndustries/pf1" aria-label="PennyFoot on GitHub"><img src="../ART/github.svg" alt="" width="24" height="24"></a>
+        <a href="https://docs.github.com/en/support" aria-label="GitHub help ↗">gιтнυв нєLρ</a>
+      </div>
+      <button type="button" id="reading" aria-pressed="false" hidden>Plain text</button>
+      <small dir="ltr">© 2005–2026 PennyFoot Industries</small>
+    </footer>
+  </body>
+</html>
