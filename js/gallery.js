@@ -30,6 +30,7 @@ function describe() {
   caption.replaceChildren(descriptions[wrap(target)]);
   for (const [i, link] of art.entries()) {
     link.tabIndex = i === wrap(target) ? 0 : -1;
+    link.inert = i !== wrap(target);
     link.draggable = false;
   }
 }
@@ -40,7 +41,7 @@ function draw() {
     const d = wrap(i - position + count / 2) - count / 2;
     const distance = Math.abs(d);
     link.style.transform = `translateX(${d * 70}%) scale(${1 - .69 * Math.min(distance, 1)})`;
-    link.style.opacity = Math.max(0, 1 - .36 * distance - Math.max(0, distance - 1));
+    link.style.opacity = Math.max(0, 1 - 2 * distance);
     link.style.zIndex = Math.round(10 - distance * 5);
   });
 }
