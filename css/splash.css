@@ -130,3 +130,28 @@ footer small { color: #aaa; font-size: 13px; }
 .plain { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .studio summary { font-size: clamp(14px, 3.6vw, 18px); }
 .studio ol { font-size: clamp(12px, 3vw, 14px); }
+
+html { scroll-padding-top: 105px; }
+.skip { position: fixed; left: 8px; top: -10rem; z-index: 10; padding: 12px; background: black; font: 1rem system-ui; }
+.skip:focus { top: 6px; }
+:focus-visible { outline: 3px solid #ffec87; outline-offset: 2px; }
+nav a { min-height: 24px; }
+#reading { background: black; color: white; border: 1px solid #aaa; padding: 8px 14px; margin: 6px auto 12px; font: .95rem system-ui; cursor: pointer; }
+#reading[aria-pressed=true] { color: black; background: white; }
+#resources p, #resources a, #content > section:not([id]) p { font: 1rem/1.55 system-ui; }
+#resources p { color: #ddd; }
+.readable, .reading .lettering, .reading .plain + [aria-hidden=true] { display: none; }
+.reading .readable { display: inline; }
+.reading .plain { position: static; width: auto; height: auto; clip-path: none; }
+.reading body, .reading .studio main, .reading .branches h2, .reading .studio ol,
+.reading .studio details, .reading .library h3, .reading .github-links {
+  font: 1rem/1.5 system-ui, sans-serif;
+  letter-spacing: normal;
+}
+.reading h1 { font-size: clamp(1.4rem, 6vw, 2.5rem); }
+.reading .branches { grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); }
+.reading .branches h2 { font-weight: bold; }
+.reading .branches a { text-decoration: underline; }
+.reading nav a { max-width: 100%; overflow-wrap: anywhere; }
+.reading #work h2 { font-size: 1.45rem; }
+@media (max-height: 450px) { .home h1 { position: static; } }

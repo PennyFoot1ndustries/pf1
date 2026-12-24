@@ -2,7 +2,6 @@
 <html lang="en">
   <head>
      <title>PennyFoot Industries | Home</title>
-    <script defer src="js/gallery.js"></script>
   <link rel="icon" type="image/png" href="ART/OPNG.png">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,8 +14,11 @@
   gtag('js', new Date());
   gtag('config', 'G-69P721FCCG');
   </script>
+  <script defer src="js/reading.js"></script>
+    <script defer src="js/gallery.js"></script>
   </head>
   <body class="home" id="top">
+    <a href="#content" class="skip">Skip to content</a>
     <nav aria-label="Main">
       <a href="index.html" aria-label="HOME" aria-current="page">нσмє</a>
       <a href="STUDIO/index.html" aria-label="STUDIO">ѕтυ∂ισ</a>
@@ -25,7 +27,7 @@
       <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service" aria-label="Terms — GitHub Terms of Service" title="GitHub Terms of Service">тєЯмѕ</a>
     </nav>
     <h1 aria-label="PennyFoot Industries">P3nn¥:ƒøøT:1n∂üsTri3s</h1>
-    <main>
+    <main id="content" tabindex="-1">
       <section id="work" aria-label="Our work">
 
         <article>
@@ -69,6 +71,7 @@
         <a href="https://github.com/PennyFoot1ndustries/pf1" aria-label="PennyFoot on GitHub"><img src="ART/github.svg" alt="" width="24" height="24"></a>
         <a href="https://docs.github.com/en/support" aria-label="GitHub help ↗">gιтнυв нєLρ</a>
       </div>
+      <button type="button" id="reading" aria-pressed="false" hidden>Plain text</button>
       <small>© 2005–2026 PennyFoot Industries</small>
     </footer>
   </body>
