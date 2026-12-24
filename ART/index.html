@@ -42,6 +42,13 @@
 #bottle h2{font:normal 25px Georgia;margin:8px 0}
 #bottle p{margin:10px 0}
 #bottle button{background:#88ffdd;color:#091820;font:bold 15px system-ui;padding:10px;border:0;margin:4px 6px 4px 0;cursor:pointer}
+#spam{padding:16px;margin-bottom:20px;background:linear-gradient(145deg,#211741,#09132a);border:2px solid #65edff;color:#fff;text-align:center;font:bold 16px monospace}
+#spam h2{font:900 italic 23px monospace;margin:0;color:#65edff}
+#spam strong{display:block;font:900 76px/1.2 monospace;color:#ffe04d;text-shadow:3px 4px #bc2550}
+#spam button{width:100%;padding:14px;background:#ffe04d;color:#181027;font:bold 18px monospace;border:0;box-shadow:0 4px #ee3445;cursor:pointer;touch-action:manipulation}
+#spam button:active{transform:translateY(2px)}
+#spam p{font:15px/1.4 system-ui;color:white;margin:12px 0}
+#spam div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#88ffdd;margin:14px 0}
 </style>
   </head>
   <body>
@@ -107,7 +114,67 @@
           });
         })();
         </script>
-        <a href="7/" aria-label="Art infinity — Final Fantasy VII" style="display:inline-block;margin-bottom:12px;color:#88ffdd">αЯт<sup>∞</sup> · FF7<sup>∞</sup></a>
+        <section id="spam" aria-label="Number spammer">
+<h2>YUKA WITH DATA</h2>
+<p>Number Spammer · Tap to lock a number from 1 to 100. Add up five rolls. Aim for 500.</p>
+<strong aria-hidden="true">---</strong>
+<div><span id="rolls">0 / 5</span><span id="sum">PTS 0</span><span id="record">BEST 0</span></div>
+<button type="button">START</button>
+<p role="status">Tap or press Space to play.</p>
+</section>
+<script>
+(() => {
+  const game = document.querySelector('#spam');
+  const find = selector => game.querySelector(selector);
+  const button = find('button');
+  const key = 'pf1.yuka.five';
+  let best = 0, timer, rolls = [], total = 0;
+  try { best = Number(localStorage.getItem(key)) || 0; } catch {}
+  function display() {
+    find('#rolls').textContent = rolls.length + ' / 5';
+    find('#sum').textContent = 'PTS ' + total;
+    find('#record').textContent = 'BEST ' + best;
+  }
+  function shuffle() {
+    find('strong').textContent = String(1 + Math.floor(Math.random() * 100)).padStart(3,'0');
+  }
+  button.onkeydown = e => { if (e.repeat) e.preventDefault(); };
+  button.onclick = () => {
+    if (rolls.length === 5) {
+      rolls = [];
+      total = 0;
+      display();
+    } else if (button.textContent === 'LOCK') {
+      clearInterval(timer);
+      if (button.dataset.blind === 'true') shuffle();
+      const value = Number(find('strong').textContent);
+      rolls.push(value);
+      total += value;
+      const done = rolls.length === 5;
+      const record = done && total > best;
+      if (record) {
+        best = total;
+        try { localStorage.setItem(key, String(best)); } catch {}
+      }
+      display();
+      find('[role=status]').textContent = rolls.join(' + ') + ' = ' + total + (record ? ' · New best!' : '');
+      button.textContent = done ? 'PLAY AGAIN' : 'NEXT ROLL';
+      return;
+    }
+    const blind = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    button.dataset.blind = String(blind);
+    if (blind) find('strong').textContent = '???';
+    else {
+      shuffle();
+      timer = setInterval(shuffle, 180);
+    }
+    button.textContent = 'LOCK';
+    find('[role=status]').textContent = 'Roll ' + (rolls.length + 1) + ' of 5 · Tap to lock.';
+  };
+  display();
+})();
+</script>
+<a href="7/" aria-label="Art infinity — Final Fantasy VII" style="display:inline-block;margin-bottom:12px;color:#88ffdd">αЯт<sup>∞</sup> · FF7<sup>∞</sup></a>
         <table aria-label="Data points">
           <thead><tr><th>Tag</th><th>Rank</th><th>Data Points</th></tr></thead>
           <tbody>
