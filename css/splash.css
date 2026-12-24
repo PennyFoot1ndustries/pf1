@@ -155,3 +155,16 @@ nav a { min-height: 24px; }
 .reading nav a { max-width: 100%; overflow-wrap: anywhere; }
 .reading #work h2 { font-size: 1.45rem; }
 @media (max-height: 450px) { .home h1 { position: static; } }
+
+.infinity { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:clamp(4px,2vw,22px); max-width:100%; }
+.infinity a:not(:nth-child(2)) { font: 26px Georgia, serif; min-width:44px; text-decoration:none; }
+.infinity sup { font-size:.65em; }
+.reading .infinity a { font:clamp(13px,4vw,16px)/1.6 system-ui; text-decoration:underline; }
+.contact section { width:min(88vw,440px); margin:24px auto; font:1rem/1.5 system-ui; }
+.contact h2 { font:normal clamp(21px,5vw,30px) "Glance Slab Test",sans-serif; }
+.reading .contact h2 { font-family:system-ui; }
+.contact .welcome { color:#dfa26b; }
+.methods, #options:not([hidden]) { display:flex; justify-content:center; gap:12px; margin:16px auto; }
+.methods > *, #options a { min-width:100px; padding:12px; background:black; color:#dfa26b; font:inherit; border:1px solid currentColor; cursor:pointer; text-decoration:none; }
+.methods :disabled, .methods [aria-disabled] { color:#bca493; cursor:default; }
+#notice { font-size:.95rem; color:#ddd; }
